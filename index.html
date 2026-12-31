@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE GLOBAL AWARDS 2026</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,'Segoe UI',sans-serif;
+ color:#fff1e8;
+ background:radial-gradient(circle at top,#572747,#1c1024 65%,#100b17);
+ text-align:center;
+}
+
+.page{
+ min-height:100vh;
+ display:none;
+ padding:30px 16px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+}
+
+.page.active{display:flex}
+
+.card{
+ width:min(100%,520px);
+ padding:30px 22px;
+ border:1px solid #d8b45f;
+ border-radius:22px;
+ background:linear-gradient(145deg,#32172f,#211322);
+ box-shadow:0 0 35px #d5a34b30;
+}
+
+.gold{color:#e9c778}
+.pink{color:#f4a6ce}
+
+h1{font-size:clamp(30px,7vw,48px);margin:12px 0}
+h2{font-size:27px}
+p{line-height:1.9}
+
+.crown{font-size:65px;margin:12px}
+
+input{
+ width:100%;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #d9b765;
+ background:#170f1d;
+ color:white;
+ text-align:center;
+ font-size:20px;
+ margin:15px 0;
+}
+
+button{
+ border:1px solid #f1d58b;
+ background:linear-gradient(120deg,#b77b37,#e9c875);
+ color:#241326;
+ font-weight:bold;
+ padding:14px 28px;
+ border-radius:30px;
+ font-size:16px;
+ cursor:pointer;
+ margin:10px;
+}
+
+button:hover{filter:brightness(1.12)}
+
+.photo{
+ width:190px;
+ height:220px;
+ object-fit:cover;
+ border:3px solid #e7c36e;
+ border-radius:100px;
+ box-shadow:0 0 25px #e8b85c55;
+}
+
+.award-image{
+ width:100%;
+ max-width:300px;
+ height:280px;
+ object-fit:contain;
+ display:block;
+ margin:18px auto;
+ border:2px solid #d8b45f;
+ border-radius:20px;
+ background:linear-gradient(145deg,#f9e5ef,#32172f);
+ box-shadow:0 0 25px #e8b85c55;
+ padding:8px;
+}
+
+.award-name{
+ color:#f2d28a;
+ font-size:clamp(23px,5vw,34px);
+ line-height:1.5;
+ margin:15px 0;
+}
+
+.winner{
+ color:#f5a9cf;
+ font-size:25px;
+ letter-spacing:2px;
+ margin:18px 0;
+}
+
+.small{font-size:13px;color:#d8bdd0}
+
+hr{
+ border:0;
+ border-top:1px solid #a9824c;
+ margin:24px 0;
+}
+
+.message{
+ font-size:20px;
+ line-height:2.2;
+ direction:ltr;
+}
+
+.image-error{
+ color:#f4a6ce;
+ font-size:14px;
+ display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INVITATION -->
+<section class="page active" id="invite">
+ <div class="card">
+  <div class="gold">✦ A SPECIAL INVITATION ✦</div>
+  <div class="crown">👑</div>
+  <h1 class="gold">THE GLOBAL<br>AWARDS</h1>
+  <div class="pink">2026</div>
+  <hr>
+  <h2 class="pink">YARA MOHAMED</h2>
+  <p>You are invited to a night made just for you.</p>
+  <div class="gold">✧ YOUR ACCESS PASSWORD ✧</div>
+  <input id="password" type="password" placeholder="Enter password">
+  <button onclick="unlock()">UNLOCK INVITATION</button>
+  <p id="error" class="pink"></p>
+  <hr>
+  <div class="small">PRIVATE INVITATION • EXCLUSIVE NIGHT</div>
+  <p class="pink">from: el3zeema haneen ahmed 🐢</p>
+ </div>
+</section>
+
+<!-- OPENING -->
+<section class="page" id="opening">
+ <div class="card">
+  <div class="crown">👑</div>
+  <p class="gold">WELCOME TO</p>
+  <h1 class="gold">THE GLOBAL AWARDS</h1>
+  <p class="pink">A night dedicated to an extraordinary girl.</p>
+  <img class="photo" src="assets/yara.jpeg" alt="Yara">
+  <h2 class="gold">YARA MOHAMED</h2>
+  <p>Tonight, every award has your name on it.</p>
+  <button onclick="startAwards()">START THE CEREMONY ✨</button>
+ </div>
+</section>
+
+<!-- AWARDS -->
+<section class="page" id="awardPage">
+ <div class="card">
+  <div class="gold">THE GLOBAL AWARDS 2026</div>
+  <p class="small" id="counter"></p>
+
+  <img class="award-image" id="awardImage" src="" alt="Award Trophy"
+       onerror="this.style.display='none';document.getElementById('imageError').style.display='block'">
+
+  <p class="image-error" id="imageError">
+   Award image could not be loaded. Check the image filename.
+  </p>
+
+  <div class="award-name" id="awardName"></div>
+  <div class="pink" id="awardArabic"></div>
+  <hr>
+  <div class="winner">YARA MOHAMED</div>
+  <p class="gold">THE WINNER IS YOU!</p>
+  <button onclick="nextAward()" id="nextButton">NEXT AWARD →</button>
+ </div>
+</section>
+
+<!-- QUEEN -->
+<section class="page" id="queen">
+ <div class="card">
+  <div class="crown">👑</div>
+  <p class="gold">THE MOST SPECIAL TITLE OF THE NIGHT</p>
+  <h1 class="gold">QUEEN OF<br>THE YEAR</h1>
+  <div class="pink">ملكة السنة</div>
+  <hr>
+  <img class="photo" src="assets/yara.jpeg" alt="Yara">
+  <h2 class="pink">YARA MOHAMED</h2>
+  <p>Not just an award. A title made for you.</p>
+
+  <img class="award-image" src="assets/queen.jpeg"
+       alt="Queen Trophy"
+       onerror="this.style.display='none';document.getElementById('queenError').style.display='block'">
+
+  <p class="image-error" id="queenError">
+   Queen image could not be loaded. Check queen.jpeg.
+  </p>
+
+  <button onclick="showMessage()">CONTINUE ✨</button>
+ </div>
+</section>
+
+<!-- NEW YEAR MESSAGE -->
+<section class="page" id="message">
+ <div class="card">
+  <div class="crown">💗</div>
+  <h1 class="gold">HAPPY NEW YEAR</h1>
+  <h2 class="pink">2027</h2>
+  <hr>
+  <div class="message">
+   ensallah sana sa3eeda 3alaki ya 3omri<br>
+   w th22i kol haga 3zeem<br>
+   Daymn fakhora beki<br>
+   Love you always😚
+  </div>
+  <hr>
+  <p class="gold">WITH LOVE, EL3ZEEMA HANEEN AHMED 🐢</p>
+  <div class="crown">🌷</div>
+ </div>
+</section>
+
+<script>
+const PASSWORD = "10/4/2009";
+
+const awards = [
+ {
+  name:"THE GOLDEN HEART AWARD",
+  ar:"جائزة القلب الذهبي",
+  image:"assets/golden-heart.jpeg"
+ },
+ {
+  name:"ELEGANCE & GRACE AWARD",
+  ar:"جائزة الرقة والأناقة",
+  image:"assets/elegance.jpeg"
+ },
+ {
+  name:"PRETTIEST GIRL OF THE YEAR",
+  ar:"أجمل فتاة في العام",
+  image:"assets/prettiest.jpeg"
+ },
+ {
+  name:"KINDEST GIRL OF THE YEAR",
+  ar:"أطيب فتاة في العام",
+  image:"assets/kindest.jpeg"
+ },
+ {
+  name:"SMARTEST GIRL OF THE YEAR",
+  ar:"أذكى فتاة في العام",
+  image:"assets/smartest.jpeg"
+ },
+ {
+  name:"STRONGEST GIRL OF THE YEAR",
+  ar:"أقوى فتاة في العام",
+  image:"assets/strongest.jpeg"
+ },
+ {
+  name:"MOST TALENTED GIRL OF THE YEAR",
+  ar:"أشطر فتاة في العام",
+  image:"assets/talented.jpeg"
+ },
+ {
+  name:"SUNSHINE & LAUGHTER AWARD",
+  ar:"جائزة البهجة وخفة الدم",
+  image:"assets/sunshine.jpeg"
+ },
+ {
+  name:"FRIENDSHIP & LOYALTY AWARD",
+  ar:"جائزة الصداقة والوفاء",
+  image:"assets/friendship.jpeg"
+ },
+ {
+  name:"LOVE OF LIFE AWARD",
+  ar:"جائزة حب الحياة",
+  image:"assets/love-of-life.jpeg"
+ }
+];
+
+let current=0;
+
+// REAL AUDIENCE APPLAUSE
+const applauseSound = new Audio("assets/applause.mp3");
+applauseSound.preload = "auto";
+applauseSound.volume = 0.55;
+
+function playApplause(){
+ applauseSound.pause();
+ applauseSound.currentTime=0;
+
+ applauseSound.play().catch(error=>{
+  console.log("Could not play applause:",error);
+ });
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function unlock(){
+ if(document.getElementById("password").value===PASSWORD){
+  document.getElementById("error").textContent="";
+  showPage("opening");
+ }else{
+  document.getElementById("error").textContent=
+   "Wrong password! Try again.";
+ }
+}
+
+function startAwards(){
+ current=0;
+ showAward();
+}
+
+function showAward(){
+ const a=awards[current];
+ const image=document.getElementById("awardImage");
+
+ image.style.display="block";
+ document.getElementById("imageError").style.display="none";
+
+ image.src=a.image;
+ image.alt=a.name;
+
+ document.getElementById("awardName").textContent=a.name;
+ document.getElementById("awardArabic").textContent=a.ar;
+
+ document.getElementById("counter").textContent=
+  "AWARD "+(current+1)+" OF "+awards.length;
+
+ document.getElementById("nextButton").textContent=
+  current===awards.length-1
+  ?"THE FINAL AWARD 👑"
+  :"NEXT AWARD →";
+
+ showPage("awardPage");
+ playApplause();
+}
+
+function nextAward(){
+ if(current<awards.length-1){
+  current++;
+  showAward();
+ }else{
+  showPage("queen");
+  playApplause();
+ }
+}
+
+function showMessage(){
+ showPage("message");
+}
+</script>
+
+</body>
+</html>
